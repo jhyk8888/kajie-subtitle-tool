@@ -1,0 +1,13 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>口播逐句字幕工具</title></head>
+<body style="font-family:sans-serif;max-width:720px;margin:40px auto;padding:0 16px">
+<h1>口播逐句字幕工具</h1><p>贴口播稿，逐句切分生成字幕时间轴，可导出SRT。</p>
+<textarea id="t" rows="8" style="width:100%">大家好，我是卡界。今天讲汇丰香港账户。选之前先看三处。</textarea>
+<p><button onclick="run()">生成</button> <button onclick="dl()">下载SRT</button></p><pre id="o"></pre>
+<script>
+let rows=[];
+function run(){let s=document.getElementById('t').value.split(/(?<=[。！？；])/).filter(x=>x.trim());let t=0;rows=s.map(x=>{let d=Math.max(1,x.trim().length/4);let r=[t,t+d,x.trim()];t+=d;return r});
+document.getElementById('o').textContent=rows.map(r=>r[0].toFixed(1)+'s-'+r[1].toFixed(1)+'s '+r[2]).join('\n')}
+function fmt(t){let h=String(Math.floor(t/3600)).padStart(2,'0'),m=String(Math.floor(t%3600/60)).padStart(2,'0'),s=(t%60).toFixed(3).padStart(6,'0').replace('.',',');return h+':'+m+':'+s}
+function dl(){run();let txt=rows.map((r,i)=>(i+1)+'\n'+fmt(r[0])+' --> '+fmt(r[1])+'\n'+r[2]).join('\n\n');
+let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt]));a.download='subtitle.srt';a.click()}
+</script></body></html>

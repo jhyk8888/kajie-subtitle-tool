@@ -12,3 +12,6 @@ python3 subtitle.py 稿子.txt
 - 按中文标点逐句切分
 - 按语速估算时长（默认每秒4字）
 - 无第三方依赖，Python标准库
+
+## 网页版
+打开 index.html 即可使用，支持下载 SRT 字幕文件。
